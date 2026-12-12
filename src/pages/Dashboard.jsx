@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { activeuser } from '../slices/activeuserSlice'
 
-const Home = () => {
+
+const Dashboard = () => {
   let data =useSelector(state=>state.activeuserinfo.value)
   const dispatch=useDispatch()
   let navigate=useNavigate()
@@ -16,16 +17,20 @@ const Home = () => {
 
   },[])
 
-  let handleLogout=()=>{
-    dispatch(activeuser(null))
-    navigate('/login')
-  }
+  // let handleLogout=()=>{
+  //   dispatch(activeuser(null))
+  //   navigate('/login')
+  // }
+
+
   
   return (
-    <div>Home
-      <button onClick={handleLogout} className='py-1 px-4 bg-purple-500 text-white'>Logout</button>
+    <div>
+      Dashboard
+       
+     
     </div>
   )
 }
 
-export default Home
+export default Dashboard

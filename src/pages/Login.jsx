@@ -70,6 +70,7 @@ const Login = () => {
         .then((userCredential) => {
           // console.log(userCredential.user);
           dispatch(activeuser(userCredential.user))
+          localStorage.setItem("userinfo",JSON.stringify(userCredential.user))
 
 
           if (userCredential.user.emailVerified) {
@@ -108,6 +109,14 @@ const Login = () => {
         });
     }
   };
+
+
+
+
+
+
+  
+   
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-10">
