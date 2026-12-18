@@ -3,6 +3,7 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   sendEmailVerification,
+  updateProfile,
 } from "firebase/auth";
 import toast, { Toaster } from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
@@ -24,6 +25,8 @@ const Icon = ({ children, className = "h-4 w-4" }) => (
 
 const Registration = () => {
   const auth = getAuth();
+
+  
   const navigate = useNavigate();
 
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
@@ -91,10 +94,17 @@ const Registration = () => {
           sendEmailVerification(auth.currentUser);
 
           console.log(userCredential.user);
-          toast.success("Registration Successful");
-          setTimeout(() => {
-            navigate("/login");
-          }, 1000);
+
+          updateProfile(auth.currentUser, {
+            displayName: username,
+            photoURL:
+              "https://thumbs.dreamstime.com/b/d-icon-avatar-cartoon-boy-glasses-smiling-wearing-yellow-sweater-concept-happiness-warmth-344043680.jpg",
+          }).then(() => {
+            toast.success("Registration Successful");
+            setTimeout(() => {
+              navigate("/login");
+            }, 1000);
+          });
         })
         .catch((error) => {
           const errorCode = error.code;
@@ -111,7 +121,8 @@ const Registration = () => {
   const inputCls =
     "w-full bg-transparent text-xs text-slate-800 placeholder-slate-400 outline-none";
   const labelCls = "mb-1.5 block text-[11px] font-semibold text-slate-900";
-  const errorCls = "mt-1.5 rounded-md bg-red-50 px-3 py-1.5 text-xs text-red-600";
+  const errorCls =
+    "mt-1.5 rounded-md bg-red-50 px-3 py-1.5 text-xs text-red-600";
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-10">

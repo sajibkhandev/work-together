@@ -68,7 +68,7 @@ const Login = () => {
     if (email && emailRegex.test(email) && password) {
       signInWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
-          // console.log(userCredential.user);
+          console.log(userCredential.user);
           dispatch(activeuser(userCredential.user))
           localStorage.setItem("userinfo",JSON.stringify(userCredential.user))
 
@@ -76,7 +76,7 @@ const Login = () => {
           if (userCredential.user.emailVerified) {
             toast.success("Login Successful");
             setTimeout(() => {
-              navigate("/home");
+              navigate("/home/dashboard");
             }, 1000);
           } else {
             toast.error("Verify your Email");
