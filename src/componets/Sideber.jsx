@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { getAuth, signOut } from "firebase/auth";
 import toast from "react-hot-toast";
 import {
@@ -15,6 +15,10 @@ import { useDispatch,  } from 'react-redux'
 import { activeuser } from '../slices/activeuserSlice'
 
 const Sidebar = () => {
+
+  const location=useLocation()
+  console.log(location.pathname.replace("/home",""));
+  
   const auth = getAuth();
   
   const navigate = useNavigate();
