@@ -5,6 +5,8 @@ import {
   sendEmailVerification,
   updateProfile,
 } from "firebase/auth";
+
+import { getDatabase, push, ref, set } from "firebase/database";
 import toast, { Toaster } from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -25,8 +27,8 @@ const Icon = ({ children, className = "h-4 w-4" }) => (
 
 const Registration = () => {
   const auth = getAuth();
+  const db = getDatabase();
 
-  
   const navigate = useNavigate();
 
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
@@ -101,6 +103,15 @@ const Registration = () => {
               "https://thumbs.dreamstime.com/b/d-icon-avatar-cartoon-boy-glasses-smiling-wearing-yellow-sweater-concept-happiness-warmth-344043680.jpg",
           }).then(() => {
             toast.success("Registration Successful");
+
+            set(push(ref(db, "allusers/" )), {
+              name: userCredential.user.displayName,
+              email: userCredential.user.email,
+              profile:userCredential.user.photoURL,
+              
+              
+            });
+
             setTimeout(() => {
               navigate("/login");
             }, 1000);

@@ -84,20 +84,32 @@ const MyProject = () => {
               onClick={() => setPopup(false)}
               className="absolute top-5 right-5"
             />
-
+           
             <input
               onChange={(e) => setProjectName(e.target.value)}
               className="border border-black"
               type="text"
-              placeholder="Project Name"
+              placeholder="Task title"
             />
             <input
               onChange={(e) => setProjectDescription(e.target.value)}
               className="border border-black"
               type="text"
-              placeholder="Descripation"
+              placeholder="Description"
             />
-            <button>Add Member</button>
+
+
+           <label className="font-semibold" htmlFor="">Assign team member
+
+            <select className="block border border-black py-1 px-3">
+              <option value="">Selector Member</option>
+              <option value="">sajib</option>
+              <option value="">tamim</option>
+              <option value="">santo</option>
+            </select>
+           </label>
+
+
             <button
               onClick={handleCreate}
               className="py-2 px-6 bg-blue-500 rounded-md"
